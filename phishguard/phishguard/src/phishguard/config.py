@@ -44,7 +44,9 @@ class Config:
     samples_path: Path = field(
         default_factory=lambda: Path(os.environ.get("PHISHGUARD_SAMPLES_PATH", str(PROJECT_ROOT / "data" / "samples" / "samples.json")))
     )
-    web_dir: Path = field(default_factory=lambda: PROJECT_ROOT / "web")
+    web_dir: Path = field(
+        default_factory=lambda: Path(os.environ.get("PHISHGUARD_WEB_DIR", str(PROJECT_ROOT / "web")))
+    )
     max_history: int = field(default_factory=lambda: _int("PHISHGUARD_MAX_HISTORY", 200, 10, 5000))
     rate_limit_per_minute: int = field(default_factory=lambda: _int("PHISHGUARD_RATE_LIMIT", 60, 1, 10000))
     store_email_subject: bool = field(default_factory=lambda: _bool("PHISHGUARD_STORE_SUBJECT", True))

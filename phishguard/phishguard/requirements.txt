@@ -1,4 +1,7 @@
 Flask>=3.0,<4
 tldextract>=5.1,<6
 beautifulsoup4>=4.12,<5
-gunicorn>=22.0
+# gunicorn is used for self-hosted / Docker deployments only.
+# It must NOT be listed here because Vercel is serverless and the
+# gunicorn wheel is large (~8 MB), which pushes the lambda over the
+# 50 MB limit. Run:  pip install gunicorn  separately for self-hosting.

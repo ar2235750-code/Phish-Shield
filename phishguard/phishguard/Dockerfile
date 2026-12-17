@@ -4,7 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PHISHGUARD_HOST=0.0.0.0 PHISHGU
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install app dependencies + gunicorn (server; not in requirements.txt so
+# Vercel deployments stay under the 50 MB lambda size limit).
+RUN pip install --no-cache-dir -r requirements.txt gunicorn>=22.0
 
 COPY src ./src
 COPY web ./web

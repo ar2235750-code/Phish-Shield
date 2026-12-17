@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishguard"
+version = "1.0.0"
+description = "Explainable, local-first phishing URL and email analysis"
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0,<4",
+    "tldextract>=5.1,<6",
+    "beautifulsoup4>=4.12,<5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"phishguard" = ["py.typed"]
