@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>PhishGuard: check a link or email before you trust it</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z' fill='%234c8dff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="#4c8dff"/><path d="M11 16l4 4 7-8" fill="none" stroke="#0b1426" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>PhishGuard</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-url" aria-controls="view-url" aria-selected="true" data-view="url">URL scanner</button>
+    <button role="tab" id="tab-email" aria-controls="view-email" aria-selected="false" data-view="email" tabindex="-1">Email scanner</button>
+    <button role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" data-view="history" tabindex="-1">History</button>
+  </nav>
+  <p class="local-badge" title="Analysis runs on this machine. Links are never opened.">Local analysis · v{{ version }}</p>
+</header>
+
+<main id="main">
+  <section class="stats" aria-label="Scan totals">
+    <div class="stat"><span class="stat-n" id="stat-total">0</span><span class="stat-l">Scans</span></div>
+    <div class="stat lvl-low"><span class="stat-n" id="stat-low">0</span><span class="stat-l">Low risk</span></div>
+    <div class="stat lvl-medium"><span class="stat-n" id="stat-medium">0</span><span class="stat-l">Medium risk</span></div>
+    <div class="stat lvl-high"><span class="stat-n" id="stat-high">0</span><span class="stat-l">High risk</span></div>
+  </section>
+
+  <div id="alert" class="alert" role="alert" hidden></div>
+
+  <!-- URL scanner -->
+  <section id="view-url" class="view" role="tabpanel" aria-labelledby="tab-url">
+    <div class="split">
+      <div class="panel">
+        <h1>Check a link</h1>
+        <p class="hint">Paste a web address. PhishGuard reads it as text and never opens it.</p>
+        <form id="form-url" novalidate>
+          <label for="url-input">Website address</label>
+          <input id="url-input" class="mono" type="text" autocomplete="off" spellcheck="false" maxlength="{{ max_url }}" placeholder="https://example.com/login">
+          <div class="actions">
+            <button type="submit" class="btn primary">Analyse URL</button>
+            <button type="button" class="btn ghost" id="reset-url">Clear</button>
+          </div>
+        </form>
+        <p class="chips-label">Try a sample</p>
+        <div class="chips" id="chips-url"></div>
+      </div>
+      <div class="panel result-panel" id="result-url" aria-live="polite">
+        <div class="empty"><h2>No result yet</h2><p>Analyse a link to see its risk score and the reasons behind it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email scanner -->
+  <section id="view-email" class="view" role="tabpanel" aria-labelledby="tab-email" hidden>
+    <div class="split">
+      <div class="panel">
+        <h1>Check an email</h1>
+        <p class="hint">Paste the subject and message. The text is analysed locally and the body is never saved.</p>
+        <form id="form-email" novalidate>
+          <label for="email-subject">Subject</label>
+          <input id="email-subject" type="text" autocomplete="off" maxlength="{{ max_subject }}" placeholder="Your account needs attention">
+          <label for="email-body">Message</label>
+          <textarea id="email-body" class="mono" rows="9" maxlength="{{ max_body }}" spellcheck="false" placeholder="Paste the email text here"></textarea>
+          <p class="counter" id="body-counter">0 / {{ max_body }}</p>
+          <div class="actions">
+            <button type="submit" class="btn primary">Analyse email</button>
+            <button type="button" class="btn ghost" id="reset-email">Clear</button>
+          </div>
+        </form>
+        <p class="chips-label">Try a sample</p>
+        <div class="chips" id="chips-email"></div>
+      </div>
+      <div class="panel result-panel" id="result-email" aria-live="polite">
+        <div class="empty"><h2>No result yet</h2><p>Analyse an email to see its risk score, suspicious wording and every link found.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="view-history" class="view" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <div class="panel">
+      <div class="history-head">
+        <h1>Recent scans</h1>
+        <div class="history-tools">
+          <label class="sr-only" for="hist-filter">Filter by risk</label>
+          <select id="hist-filter">
+            <option value="all">All risk levels</option>
+            <option value="high">High risk</option>
+            <option value="medium">Medium risk</option>
+            <option value="low">Low risk</option>
+          </select>
+          <label class="sr-only" for="hist-search">Search history</label>
+          <input id="hist-search" type="search" placeholder="Search history" autocomplete="off">
+          <button type="button" class="btn danger" id="clear-history">Clear history</button>
+        </div>
+      </div>
+      <ul class="history" id="history-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>No passwords, OTPs or card numbers are collected. Submitted links are never visited. Email bodies are never stored.</p>
+</footer>
+
+<dialog id="detail-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><h2 id="detail-title">Scan details</h2><button class="btn ghost" id="detail-close" type="button">Close</button></div>
+  <div id="detail-body"></div>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Clear all scan history?</h2>
+  <p>This deletes every saved scan from this device. It cannot be undone.</p>
+  <div class="actions">
+    <button class="btn danger" id="confirm-yes" type="button">Clear history</button>
+    <button class="btn ghost" id="confirm-no" type="button">Keep history</button>
+  </div>
+</dialog>
+</body>
+</html>

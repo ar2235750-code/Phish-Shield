@@ -1,0 +1,22 @@
+services:
+  phishguard:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"   # bound to localhost only
+    environment:
+      PHISHGUARD_SECRET_KEY: ${PHISHGUARD_SECRET_KEY:?Set PHISHGUARD_SECRET_KEY in .env}
+      PHISHGUARD_RATE_LIMIT: ${PHISHGUARD_RATE_LIMIT:-60}
+      PHISHGUARD_STORE_SUBJECT: ${PHISHGUARD_STORE_SUBJECT:-true}
+    volumes:
+      - phishguard-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  phishguard-data:

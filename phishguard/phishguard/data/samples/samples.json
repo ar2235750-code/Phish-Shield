@@ -1,0 +1,29 @@
+{
+  "_note": "Synthetic samples for demos and tests. Domains are fictional or deliberately fake; never visit them.",
+  "urls": [
+    {"id": "u-benign-1", "label": "Genuine Google sign-in", "expected": "low", "url": "https://accounts.google.com/signin"},
+    {"id": "u-benign-2", "label": "Plain documentation page", "expected": "low", "url": "https://docs.python.org/3/library/urllib.html"},
+    {"id": "u-edge-1", "label": "URL shortener", "expected": "low", "url": "http://bit.ly/3xYzAbC"},
+    {"id": "u-edge-2", "label": "Punycode look-alike", "expected": "medium", "url": "https://xn--pypal-4ve.com/login"},
+    {"id": "u-mal-1", "label": "IP address login page", "expected": "high", "url": "http://192.168.10.45/secure/login.php"},
+    {"id": "u-mal-2", "label": "Fake PayPal with redirect", "expected": "high", "url": "http://paypa1-secure-login.verify-account.xyz/signin?redirect=http://collect.top/x"},
+    {"id": "u-mal-3", "label": "Bank name with @ trick", "expected": "high", "url": "http://www.hdfcbank.com@update-kyc-bank.top/verify"}
+  ],
+  "emails": [
+    {"id": "e-benign-1", "label": "Normal meeting note", "expected": "low",
+     "subject": "Notes from Tuesday's project meeting",
+     "body": "Hi team, thanks for joining. Notes are in the shared drive. See https://docs.python.org/3/ for the library reference we discussed."},
+    {"id": "e-edge-1", "label": "Bank warning (never share OTP)", "expected": "low",
+     "subject": "Your monthly statement is ready",
+     "body": "Hello Asha, your statement is available at https://www.hdfcbank.com. Never share your OTP or password with anyone, including bank staff."},
+    {"id": "e-edge-2", "label": "Marketing with urgency", "expected": "medium",
+     "subject": "Limited time offer: claim your free gift",
+     "body": "Dear customer, hurry, this offer expires today. Claim your free gift at https://shop-deals.example-store.top/offer before it is gone."},
+    {"id": "e-mal-1", "label": "Account suspension with fake link", "expected": "high",
+     "subject": "URGENT: Your account will be suspended!!!",
+     "body": "<p>Dear customer, unusual activity was detected. Your account will be suspended within 24 hours. <a href=\"http://paypa1-secure-login.verify-account.xyz/signin\">https://www.paypal.com/verify</a> to confirm your identity. Enter your password and OTP.</p>"},
+    {"id": "e-mal-2", "label": "Prize and banking details", "expected": "high",
+     "subject": "WINNER: Claim your cash reward now",
+     "body": "Dear user, you have won a lottery prize. To receive the wire transfer, provide your bank account number and send your card number and CVV to http://192.168.10.45/claim immediately."}
+  ]
+}
